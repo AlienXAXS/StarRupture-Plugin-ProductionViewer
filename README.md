@@ -121,6 +121,12 @@ Configurable via the ModLoader config UI / config file:
 
 ---
 
+## Installation
+
+You can install and update ProductionViewer from the mod loader's Browse list. To install by hand instead, build it as described below.
+
+---
+
 ## Building
 
 Put the plugin next to `StarRupture-Plugin-SDK` and `StarRupture-Game-SDK`:
