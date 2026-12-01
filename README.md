@@ -99,7 +99,7 @@ The Go overlay keeps showing the base's current name, and a rename shows within 
 
 With Go to Item, the Go button on a production row tracks that item and points you to the base you picked, on the full map and on screen. Hover the button to see what it will do, and why when it can't. Without Go to Item nothing is lost: Go opens the overlay and everything else works.
 
-Needs Go to Item 0.1.0 or newer: [StarRupture-Plugin-GoToItem](https://github.com/msantoro12/StarRupture-Plugin-GoToItem).
+Needs Go to Item 0.1.0 or newer: [StarRupture-Plugin-GoToItem](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-GoToItem).
 
 ### Persistence
 
