@@ -87,12 +87,6 @@ Go to Item, and after a click that failed, why (for example, you already track a
 many items as Go to Item allows). Go on consumption rows, and on items Go to Item
 can't track, opens the overlay as above and leaves what Go to Item tracks alone.
 
-#### Go to Item
-
-With Go to Item, the Go button on a production row tracks that item and points you to the base you picked, on the full map and on screen. Hover the button to see what it will do, and why when it can't. Without Go to Item nothing is lost: Go opens the overlay and everything else works.
-
-Needs Go to Item 0.1.0 or newer: [StarRupture-Plugin-GoToItem](https://github.com/msantoro12/StarRupture-Plugin-GoToItem).
-
 The Go overlay keeps showing the base's current name, and a rename shows within a few seconds. Its arrow turns with where the camera looks (in the drone or a vehicle too), and a distance over 1000 m is shown in km. When a base core is demolished, its row in the breakdown stays but loses its distance within a few seconds, for clients on a server too, and the overlay closes. After you load a save or travel, the overlay finds the base again by its position. If it can't, it shows "Location lost." and closes after about a minute.
 
 > **Listen hosts:** the ModLoader's network channel can only send to clients
@@ -100,6 +94,12 @@ The Go overlay keeps showing the base's current name, and a rename shows within 
 > A listen host therefore still shows its *own* data correctly, but cannot feed
 > anyone. The role handling already treats it as an authority, so it starts
 > broadcasting for free if that ever changes.
+
+#### Go to Item
+
+With Go to Item, the Go button on a production row tracks that item and points you to the base you picked, on the full map and on screen. Hover the button to see what it will do, and why when it can't. Without Go to Item nothing is lost: Go opens the overlay and everything else works.
+
+Needs Go to Item 0.1.0 or newer: [StarRupture-Plugin-GoToItem](https://github.com/msantoro12/StarRupture-Plugin-GoToItem).
 
 ### Persistence
 
