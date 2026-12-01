@@ -3,3 +3,4 @@
 - Go overlay: follows base renames, closes when the base is demolished, and finds its base again after loading or travelling. The arrow turns with the camera, so it points the right way in the drone. Distances over 1000 m show in km.
 - Servers: on a dedicated server you see the server's production, not only yours.
 - Go to item features need Go to item 0.1.0 or newer (github.com/StarRupture-ModLoader/StarRupture-Plugin-GoToItem)
+- Needs Mod Loader 1.24.0 or newer
