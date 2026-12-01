@@ -89,8 +89,6 @@ can't track, opens the overlay as above and leaves what Go to Item tracks alone.
 
 #### Go to Item
 
-![Go on a production row in ProductionViewer, with Go to Item tracking the item](images/go-to-item.png)
-
 With Go to Item, the Go button on a production row tracks that item and points you to the base you picked, on the full map and on screen. Hover the button to see what it will do, and why when it can't. Without Go to Item nothing is lost: Go opens the overlay and everything else works.
 
 Needs Go to Item 0.1.0 or newer: [StarRupture-Plugin-GoToItem](https://github.com/msantoro12/StarRupture-Plugin-GoToItem).
