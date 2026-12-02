@@ -298,9 +298,10 @@ namespace ProductionUI
 		}
 
 		// Go through our own waypoint.
-		void RenderWaypointButton(IModLoaderImGui* imgui, uint64_t baseKey, const std::string& baseName)
+		void RenderWaypointButton(IModLoaderImGui* imgui, const std::string& itemName, uint64_t baseKey, const std::string& baseName)
 		{
-			std::string goId = "Go##waypoint_" + std::to_string(baseKey);
+			// The same base can be listed under several expanded items.
+			const std::string goId = "Go##waypoint_" + itemName + "_" + std::to_string(baseKey);
 			const bool waypointOn = ProductionWaypoint::IsOn();
 			imgui->BeginDisabled(!waypointOn);
 			if (imgui->SmallButton(goId.c_str()))
@@ -453,7 +454,7 @@ namespace ProductionUI
 							if (s_goReady.count(entry.itemKey) != 0)
 								RenderGoToItemButton(imgui, entry.itemKey, entry.name, base.baseKey, base.baseName);
 							else
-								RenderWaypointButton(imgui, base.baseKey, base.baseName);
+								RenderWaypointButton(imgui, entry.name, base.baseKey, base.baseName);
 						}
 
 						imgui->TableNextColumn();
@@ -812,9 +813,17 @@ namespace ProductionUI
 				{
 					// Go to Item keeps a pick for a base it has not seen yet; the
 					// nearest base stands in until that one appears.
-					api->SelectSource(click.itemKey.c_str(), click.baseKey);
-					// One click, one marker.
-					ProductionWaypoint::Clear();
+					const int32_t selected = api->SelectSource(click.itemKey.c_str(), click.baseKey);
+					if (selected < GOTO_OK)
+					{
+						const char* reason = api->ResultToString(selected);
+						failure = { click.itemKey, click.baseKey, reason ? reason : "" };
+					}
+					else
+					{
+						// One click, one marker.
+						ProductionWaypoint::Clear();
+					}
 				}
 			}
 
