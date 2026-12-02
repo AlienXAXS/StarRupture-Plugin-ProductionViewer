@@ -5,7 +5,7 @@ factories produce and consume, and shows it in a live, searchable dashboard.
 
 **Target:** Game client, plus a headless server build that feeds connected clients
 
-**Requires:** ModLoader 1.24.0 or newer ([StarRupture-ModLoader](https://github.com/AlienXAXS/StarRupture-ModLoader))
+**Requires:** ModLoader 1.24.0 or newer ([StarRupture-ModLoader](https://github.com/StarRupture-ModLoader/StarRupture-ModLoader))
 
 On a dedicated server, keep the mod loader up to date. It carries the version object map rows for each server build. On a server build it has no rows for, counting and the split by base switch off.
 
@@ -132,9 +132,9 @@ You can install and update ProductionViewer from the mod loader's Browse list. T
 Put the plugin next to `StarRupture-Plugin-SDK` and `StarRupture-Game-SDK`:
 
 ```
-git clone https://github.com/AlienXAXS/StarRupture-Game-SDK.git
-git clone https://github.com/AlienXAXS/StarRupture-Plugin-SDK.git
-git clone https://github.com/AlienXAXS/StarRupture-Plugin-ProductionViewer.git
+git clone https://github.com/StarRupture-ModLoader/StarRupture-Game-SDK.git
+git clone https://github.com/StarRupture-ModLoader/StarRupture-Plugin-SDK.git
+git clone https://github.com/StarRupture-ModLoader/StarRupture-Plugin-ProductionViewer.git
 ```
 
 ```
@@ -164,7 +164,7 @@ See [PluginDevelopment.md](PluginDevelopment.md) for the full plugin API referen
 
 ## Reporting Bugs
 
-Found a bug? [Report it on GitHub](https://github.com/AlienXAXS/StarRupture-Plugin-ProductionViewer/issues) and attach your `ModLoader.log` (in `<game>\StarRupture\Binaries\Win64\ModLoader\Logs\`).
+Found a bug? [Report it on GitHub](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-ProductionViewer/issues) and attach your `ModLoader.log` (in `<game>\StarRupture\Binaries\Win64\ModLoader\Logs\`).
 
 ## Credits
 

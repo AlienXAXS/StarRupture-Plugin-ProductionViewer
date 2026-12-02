@@ -2,7 +2,7 @@
 
 > End-user documentation is in [README.md](README.md) and [How To Use](How%20To%20Use.md).
 
-> **Building a plugin?** Use the [StarRupture-Plugin-SDK](https://github.com/AlienXAXS/StarRupture-Plugin-SDK) repo — it contains the headers, UE5 SDK, ExamplePlugin template, and pre-built `dwmapi.dll` releases. You do **not** need to fork or build the modloader itself.
+> **Building a plugin?** Use the [StarRupture-Plugin-SDK](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-SDK) repo — it contains the headers, UE5 SDK, ExamplePlugin template, and pre-built `dwmapi.dll` releases. You do **not** need to fork or build the modloader itself.
 
 This guide covers building the mod loader from source, creating new plugins, the full plugin API, and the interface version changelog.
 
@@ -326,7 +326,7 @@ ManifestUrl=       ; override the compiled-in central manifest URL (optional)
 
 To opt into auto-updates for your plugin:
 
-1. Use the reusable workflow: add `.github/workflows/release.yml` to your plugin repo that calls `AlienXAXS/StarRupture-Plugin-SDK/.github/workflows/plugin-release.yml@main`.
+1. Use the reusable workflow: add `.github/workflows/release.yml` to your plugin repo that calls `StarRupture-ModLoader/StarRupture-Plugin-SDK/.github/workflows/plugin-release.yml@main`.
 2. The workflow generates and publishes the manifest and sidecar automatically — no manual steps.
 3. Tell users to install from the ZIP. The sidecar inside it wires up future updates automatically.
 
