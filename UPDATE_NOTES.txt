@@ -1,4 +1,4 @@
-- Version map: now gets its game data from the version object map (version map), so it keeps working after a game update. If an update moves something, only what needs it turns off until the version map is updated, and ModLoader.log says what.
+- Version object map: the plugin's game data now comes from it (version map), so it keeps working after a game update. If an update moves something, only what needs it turns off until the version map is updated, and ModLoader.log says what.
 - Go to item: Go on a production row tracks the item and points to the base, on the map and on screen. Without Go to item, Go works as before.
 - Go overlay: follows base renames, closes when the base is demolished, and finds its base again after loading or travelling. The arrow turns with the camera, so it points the right way in the drone. Distances over 1000 m show in km.
 - Servers: on a dedicated server you see the server's production, not only yours.
