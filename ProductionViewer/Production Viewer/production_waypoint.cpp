@@ -55,13 +55,16 @@ namespace ProductionWaypoint
 		// A paused target belongs to the world it was set in: nothing resolves it
 		// while paused, so it goes when that world does. The features are read
 		// too, for a world that ends before a tick has paused the target.
+		// Returns whether a target was active; the caller then hides the widget,
+		// outside the lock.
 		bool ClearIfPausedLocked()
 		{
 			if (!g_paused && IsOn())
 				return false;
 			g_paused = false;
+			const bool wasActive = g_waypoint.Active();
 			g_waypoint.Clear();
-			return true;
+			return wasActive;
 		}
 
 		// Closes the overlay if the target is still the one the caller resolved.
@@ -241,8 +244,14 @@ namespace ProductionWaypoint
 
 	void OnSessionLoaded()
 	{
-		std::lock_guard<std::mutex> lock(g_mutex);
-		if (ClearIfPausedLocked() || !g_waypoint.Active())
+		std::unique_lock<std::mutex> lock(g_mutex);
+		if (ClearIfPausedLocked())
+		{
+			lock.unlock();
+			HideWidget();
+			return;
+		}
+		if (!g_waypoint.Active())
 			return;
 
 		// Handles from the old world are meaningless; keep the last position and
@@ -258,8 +267,13 @@ namespace ProductionWaypoint
 
 	void OnSessionEnded()
 	{
-		std::lock_guard<std::mutex> lock(g_mutex);
-		ClearIfPausedLocked();
+		bool wasActive;
+		{
+			std::lock_guard<std::mutex> lock(g_mutex);
+			wasActive = ClearIfPausedLocked();
+		}
+		if (wasActive)
+			HideWidget();
 	}
 
 	void Clear()
